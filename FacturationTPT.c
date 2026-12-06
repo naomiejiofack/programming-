@@ -5,6 +5,14 @@ customer information, select a roof type and roofing material,calculate an invoi
 record the payment method and keep track of the number and combined value of invoices */
 #include<stdio.h>
 #include<string.h>
+#define VAT 0.1925
+#define price1 18000
+#define price2 22500
+#define price3 15000
+#define price4 12500
+#define price5 9500
+#define price6 15500
+#define price7 20000
 char paymentmethod;
 int menuoption;
 char surname[26];
@@ -12,8 +20,14 @@ char firstname[26];
 char phonenumber[10];
 char address[90];
 int roofingmaterialID;
+int invoicenumber=0;
+int numberofInvoices=0;
 double roofarea;
 double price;
+double subtotal;
+double VATamount;
+double total;
+double accumulatedTotal=0;
 int rooftypeID;
 int option[3]={1,2,3};
 char description[3][100]={"Create and display a new roofing invoice\n",
@@ -32,6 +46,12 @@ void InputPitchedRoofMaterialID();
 double InputRoofArea();
 char InputPaymentMethod();
 double GetPrice(int roofingmaterialID);
+double CalculateSubtotal(double roofarea, double price);
+double CalculateVATAmount(double subtotal);
+double CalculateTotal(double subtotal,double VATamount);
+int GetInvoiceNumber(int invoicenumber);
+double CalculateTotalValueOfInvoices(double total,double accumulatedTotal);
+int CalculateNumberOfInvoices(int numberofInvoices);
 int main(){
 	int i;
 	//calling display welcome message function
@@ -65,7 +85,21 @@ int main(){
 				paymentmethod=InputPaymentMethod();
 				//getting price
 				price=GetPrice(roofingmaterialID);
-				printf("%.2f\n",price);
+				//calculating subtotal
+				subtotal= CalculateSubtotal(roofarea,price);
+				printf("%.2f\n",subtotal);
+				//calculating VAT amount
+				VATamount=CalculateVATAmount(subtotal);
+				printf("%.2f\n",VATamount);
+				//calculating total
+				total=CalculateTotal(subtotal,VATamount);
+				printf("%.2f\n",total);
+				invoicenumber= GetInvoiceNumber(invoicenumber);
+				printf("%04d\n",invoicenumber);
+				accumulatedTotal=CalculateTotalValueOfInvoices(total,accumulatedTotal);
+					printf("%.2f\n",accumulatedTotal);
+					numberofInvoices=CalculateNumberOfInvoices(numberofInvoices);
+					printf("%d\n",numberofInvoices);
 	}
 }
 while(menuoption!=3);
@@ -179,35 +213,60 @@ char InputPaymentMethod(){
 //receiving roofing material ID as parameter and returning price
 double GetPrice(int roofingmaterialID){
 	if(roofingmaterialID==1){
-		price=18000;
-		return price;
+		return price1;
 	}
 		else if(roofingmaterialID==2){
-		price=22500;
-		return price;
+		return price2;
 	}
 	else if(roofingmaterialID==3){
-		price=15000;
-		return price;
+		return price3;
 	}
 	else if(roofingmaterialID==4){
-		price=12500;
-		return price;
+		return price4;
 	}
 	else if(roofingmaterialID==5){
-		price=9500;
-		return price;
+		return price5;
 	}
 	else if(roofingmaterialID==6){
-		price=15500;
-		return price;
+		return price6;
 	}
 	else if(roofingmaterialID==7){
-		price=20000;
-		return price;
+		return price7;
 	}
 	
 	
 }
+//receiving the roof area and price and calculating the subtotal
+double CalculateSubtotal(double roofarea, double price){
+	subtotal=roofarea*price;
+	return subtotal;
+}
+//receiving the subtotal and calculating the VAT amount
+double CalculateVATAmount(double subtotal){
+	VATamount= VAT*subtotal;
+	return VATamount;
+}
+//receiving the subtotal and VAT amount and calculating the total
+double CalculateTotal(double subtotal,double VATamount){
+	total=subtotal+VATamount;
+	return total;
+}
+//receiving the current invoice number and incrementing
+int GetInvoiceNumber(int invoicenumber){
+	invoicenumber+=1;
+	return invoicenumber;
+}
+//receiving the invoice total and accumulated value of previous invoices and returning the updated accumulated value
+double CalculateTotalValueOfInvoices(double total,double accumulatedTotal){
+	accumulatedTotal=accumulatedTotal+total;
+	return accumulatedTotal;
+}
+//receiving current number of invoices and incrementing 
+int CalculateNumberOfInvoices(int numberofInvoices){
+	numberofInvoices+=1;
+	return numberofInvoices;
+}
+
+
 
 
