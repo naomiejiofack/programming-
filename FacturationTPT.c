@@ -51,26 +51,27 @@ char rooftypeName[100];
 //function prototypes
 void DisplayWelcomeMessage();
 int InputMenuChoice();
-char *InputSurname(); // user first name 
-char *InputFirstname();
-char *InputPhoneNumber(); //user 
-char *InputAddress();
-int InputRoofTypeID(); // user auto incre id
-void InputFlatRoofMaterialID();
-void InputPitchedRoofMaterialID();
-double InputRoofArea();
-char InputPaymentMethod();
-double GetPrice(int roofingmaterialID);
-double CalculateSubtotal(double roofarea, double price);
-double CalculateVATAmount(double subtotal);
-double CalculateTotal(double subtotal,double VATamount);
-int GetInvoiceNumber(int invoicenumber);
-double CalculateTotalValueOfInvoices(double total,double accumulatedTotal);
-int CalculateNumberOfInvoices(int numberofInvoices);
-char *GetMaterialName(int roofingmaterialID);
-char *GetMaterialLifespan(int roofingmaterialID);
-char *GetPaymentMethodName(char paymentmethod);
-char *GetRoofTypeName(int rooftypeID);
+char *InputSurname(); // user surname 
+char *InputFirstname();//user first name
+char *InputPhoneNumber(); //user telephone number
+char *InputAddress();//user address
+int InputRoofTypeID(); // user choose ID
+void InputFlatRoofMaterialID();//user choose ID
+void InputPitchedRoofMaterialID();//user choose ID
+double InputRoofArea();//user input area
+char InputPaymentMethod();//user choose payment method
+double GetPrice(int roofingmaterialID);//getting price
+double CalculateSubtotal(double roofarea, double price);//calculating subtotal
+double CalculateVATAmount(double subtotal);//calculating VAT amount
+double CalculateTotal(double subtotal,double VATamount);//calculating total
+int GetInvoiceNumber(int invoicenumber);//increment invoice number
+double CalculateTotalValueOfInvoices(double total,double accumulatedTotal);//calculate accumulated total
+int CalculateNumberOfInvoices(int numberofInvoices);//calculate number of invoices
+char *GetMaterialName(int roofingmaterialID);//get corresponding material name
+char *GetMaterialLifespan(int roofingmaterialID);//input life span
+char *GetPaymentMethodName(char paymentmethod);//get corresponding payment method name
+char *GetRoofTypeName(int rooftypeID);//get correspomding roof type name
+//display functions
 void DisplayInvoice(int invoicenumber,char surname[26],char firstname[26],char phonenumber[10],char address[90],char materialname[100],
 char lifespan[100],char paymentmethodName[100],char rooftypeName[100],double roofarea,double price,double subtotal,double VATamount,
 double total);
